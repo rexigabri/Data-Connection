@@ -1,0 +1,7 @@
+if dbconnection.is_connected():
+    cursor = dbconnection.cursor()
+    delete = "DELETE FROM employees WHERE id = %s"
+    values = (1,)
+    cursor.execute(delete, values)
+    db.commit()
+    print("Student deleted successfully!")
