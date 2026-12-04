@@ -1,0 +1,7 @@
+if dbconnection.is_connected():
+    cursor = dbconnection.cursor()
+    update = "UPDATE employees SET salary = %s WHERE id = %s"
+    values = (80000, 1)
+    cursor.execute(update, values)
+    dbconnection.commit()
+    print("Student updated successfully!")
