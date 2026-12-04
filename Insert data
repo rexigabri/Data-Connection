@@ -1,0 +1,15 @@
+id = input("Enter employee ID: ")
+name = input("Enter employee name: ")
+department = input("Enter department: ")
+salary = input("Enter salary: ")
+
+if dbconnection.is_connected():
+    cursor = dbconnection.cursor()
+    hai = ("INSERT INTO employees (id, name, department, salary) VALUES (%s, %s, %s, %s)")
+    val = (id, name, department, salary)
+    cursor.execute(hai, val)
+    dbconnection.commit()
+    cursor.execute("select * from employees") #to view the query
+    result = cursor.fetchall()
+    for row in result:
+        print(row)
